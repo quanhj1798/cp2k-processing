@@ -1,0 +1,58 @@
+import matplotlib
+
+
+class ColorPalette:
+    black = '#000000'
+    white = '#ffffff'
+    gray = '#aaaaaa'
+    green = '#5fb236'
+    green_dark = '#35691e'
+    blue = '#2ea8e5'
+    blue_dark = '#126194'
+    orange = '#f19837'
+    orange_dark = '#e66b27'
+    purple = '#a28ae5'
+    purple_bright = '#e56eee'
+
+
+def apply_style():
+    matplotlib.rcParams.update({
+        'figure.figsize': [4, 3],
+        'figure.autolayout': True,
+        'axes.linewidth': 1,
+        'axes.edgecolor': ColorPalette.gray,
+        'xtick.major.width': 1,
+        'xtick.major.size': 5,
+        'xtick.color': ColorPalette.gray,
+        'xtick.labelsize': 10,
+        'xtick.labelcolor': ColorPalette.black,
+        'ytick.major.width': 1,
+        'ytick.major.size': 5,
+        'ytick.color': ColorPalette.gray,
+        'ytick.labelsize': 10,
+        'ytick.labelcolor': ColorPalette.black,
+        'savefig.dpi': 600,
+        'text.usetex': True,
+        'font.size': 12,
+        'font.family': 'sans-serif',
+        'text.latex.preamble': r'''
+            \renewcommand{\familydefault}{\sfdefault}
+            \usepackage[T1]{fontenc}
+            \usepackage[scaled]{helvet}
+            \usepackage{amsmath}
+            \usepackage{newtxsf}
+            \usepackage{bm}
+            \usepackage[version=4]{mhchem}
+            \usepackage{siunitx}
+            \sisetup{
+                detect-all,
+                range-phrase=--,
+                range-units=single,
+                group-separator={,}
+            }
+            \DeclareSIUnit{\angstrom}{\text{Å}}
+            \DeclareSIUnit{\hartree}{\ensuremath{\mathit{E}_{\mathrm{h}}}}
+            \DeclareSIUnit{\bohr}{\ensuremath{\mathit{a}_0}}
+            \DeclareSIUnit{\gforce}{\ensuremath{\mathit{g}}}
+        ''',
+    })
